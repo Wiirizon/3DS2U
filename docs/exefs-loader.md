@@ -24,8 +24,13 @@ immediately after initialized `.data`; BSS and page tails are zero initialized.
 Only initialized `.text` is passed to the selected decoder and CFG builder. The
 exposed addresses are alignment candidates, not proof that bytes are instructions.
 Explicit Thumb/mixed-mode ranges are supported as described in
-[Thumb support](thumb-support.md). Automatic mode inference, literal-pool
-identification, and reachable-code analysis require additional metadata/analysis.
+[Thumb support](thumb-support.md). The opt-in `--discover` mode follows reachable
+control flow and records literal-pool references, rejecting ambiguous
+code/data overlaps. It is not a general disassembler: indirect-only paths may
+remain undiscovered. Entry mode must still be known (`--thumb` for a Thumb
+entry); discovery tracks supported mode-changing branch edges. For linear
+decoding, specify Thumb/mixed-mode ranges explicitly. See
+[reachability discovery](maintainer-guide.md#reachability-discovery).
 
 The CLI now embeds initialized text/rodata/data bytes and mapped zero-filled tails
 in emitted C++ and initializes runtime memory during dispatcher setup through

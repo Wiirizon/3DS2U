@@ -74,12 +74,17 @@ with the same reader used at runtime; IVFC wrappers and cryptographic integrity
 verification are not added here. Automatic guest FS session/SVC routing, libctru
 startup environment and `_prm` initialization remain separate implementation work.
 
-The two-argument pipeline assumes ARM text. 3DSX does not identify Thumb ranges
-or literal pools, and it cannot make the existing partial decoder handle arbitrary
-homebrew automatically. Unsupported instructions stop translation. For known
-mixed-mode ranges, extract manually and invoke the translator's existing Thumb
-options with the generated ExHeader. A successful RPX build is not proof that a
-real application boots.
+The two-argument pipeline uses linear ARM decoding. 3DSX does not identify Thumb
+ranges or entry mode, and the partial decoder cannot handle arbitrary homebrew.
+The standalone translator also provides opt-in `--discover` reachability
+analysis (see [reachability discovery](maintainer-guide.md#reachability-discovery)),
+but it can miss code reached only indirectly and does not provide general
+compatibility. Unsupported ARM instructions may be emitted as runtime traps, so
+translation can succeed and execution can still stop when one is reached;
+unsupported Thumb/T32 forms fail translation. For known mixed-mode ranges,
+extract manually and invoke the translator's existing Thumb options with the
+generated ExHeader. A successful RPX build is not proof that a real application
+boots.
 
 Every failed stage stops the pipeline with nonzero status. Existing extraction
 outputs or previously published RPX files can remain after failure; check the

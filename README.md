@@ -15,6 +15,15 @@ The current deliverable is a visual MVP and buildable `.rpx`, not a general
 3DS emulator or a production-compatible game converter. Successful translation
 and linking do not establish that a real game boots or that GPU output is correct.
 
+## Project status and maintenance
+
+Development of 3DS2U is now a lower priority, and updates will be less frequent
+while development time is focused primarily on other projects. A separate
+project now addresses the original goal that motivated 3DS2U, so this repository
+will continue at a slower, experimental pace. There is no promised release
+schedule or compatibility guarantee; the scope and limitations below still
+apply.
+
 ## Repository map and workflow
 
 The host pipeline is split into `extractor/` and `translator/`. The extractor
@@ -277,8 +286,11 @@ Additional architecture notes: [graphics bridge](docs/graphics-mvp.md),
 - Instruction support is partial. IT and unimplemented T32 forms fail translation.
   Unhandled ARM VFP forms log a warning and are emitted as a runtime trap
   (never a no-op); see [VFP/T32 limitations](docs/vfp-thumb32.md) and
-  [issue #11](https://github.com/Wiirizon/3DS2U/issues/11). Automatic code/data
-  separation and reachable-code discovery are absent.
+  [issue #11](https://github.com/Wiirizon/3DS2U/issues/11). Automatic
+  ARM/Thumb mode inference and full code/data separation remain unsupported.
+  The opt-in `--discover` mode follows reachable control flow from the entry
+  point, but is not a general disassembler and may leave code undiscovered; see
+  [reachability discovery](docs/maintainer-guide.md#reachability-discovery).
 - Guest memory uses a flat O3DS 128 MiB or N3DS 256 MiB window starting at
   `0x08000000`. General MMU mappings and full system services remain incomplete.
 - The emitted dispatcher starts at the entry parsed from the ExHeader `.text` (or
